@@ -220,7 +220,8 @@
 
   .project-card{ display:flex; flex-direction:column; }
   @media (min-width:1024px){
-    .project-card{ flex-direction:row; align-items:stretch; gap:48px; }
+    /* PC : le bloc photo + texte est centré dans la page (moins de blanc sur les côtés). */
+    .project-card{ flex-direction:row; align-items:stretch; gap:56px; max-width:1100px; margin:0 auto; padding:0 48px; }
     .project:nth-child(even) .project-card{ flex-direction:row-reverse; }
   }
 
@@ -232,7 +233,10 @@
     background:linear-gradient(135deg,#E9E2D2,#DDD2B8);
   }
   @media (min-width:1024px){
-    .project-visual{ width:46%; flex-shrink:0; max-height:600px; }
+    /* PC uniquement : photo plus petite (largeur limitée aussi par la hauteur de l'écran,
+       pour qu'elle reste au ratio 3:4 sans remplir tout l'écran) : le texte qui se déplie
+       à côté reste visible sans avoir à défiler. */
+    .project-visual{ width:min(500px, 58vh); flex-shrink:0; max-height:none; }
   }
   .project-visual:focus-visible{ outline:3px solid var(--bois); outline-offset:-3px; }
   .project-media{ position:absolute; inset:0; }
@@ -269,7 +273,7 @@
     line-height:1; display:block; margin-bottom:2px; user-select:none;
   }
   @media (min-width:1024px){
-    .project-ghost{ color:rgba(28,28,28,0.08); -webkit-text-stroke:1.4px rgba(28,28,28,0.3); font-size:clamp(3.2rem,6vw,5rem); }
+    .project-ghost{ color:rgba(28,28,28,0.08); -webkit-text-stroke:1.4px rgba(28,28,28,0.3); font-size:clamp(2.6rem,4.5vw,4rem); }
   }
   .project-num{ font-family:var(--mono); font-size:0.7rem; letter-spacing:0.12em; color:var(--bois); }
   .project-info h3{
@@ -309,6 +313,19 @@
   .project-details-inner p{ font-size:0.95rem; line-height:1.7; color:rgba(244,240,232,0.8); }
   @media (min-width:1024px){ .project-details-inner p{ color:#5a5142; } }
   .project-details-inner .dl{ font-family:var(--mono); font-size:0.64rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--bois); margin-bottom:10px; display:block; }
+
+  /* PC uniquement : toute la section Réalisations est sur fond noir (le même noir que le bloc
+     texte des projets sur téléphone), texte en crème. Le titre « Nos dernières transformations »
+     est dans la même colonne centrale que les projets, donc aligné avec les photos. */
+  @media (min-width:1024px){
+    #projets{ background:var(--charbon); color:var(--creme); padding-bottom:24px; }
+    #projets .wrap{ max-width:1100px; margin:0 auto; padding:0 48px; }
+    .project-info{ color:var(--creme); }
+    .project-ghost{ color:rgba(244,240,232,0.14); -webkit-text-stroke:1.4px rgba(244,240,232,0.55); }
+    .project-meta{ color:rgba(244,240,232,0.85); }
+    .cta-link{ color:var(--creme); }
+    .project-details-inner p{ color:rgba(244,240,232,0.8); }
+  }
 
   @media (hover:hover) and (pointer:fine){
     .project-visual:hover .photo-slot:not(.hidden-state){ transform:scale(1.04); }
@@ -617,10 +634,8 @@
         </div>
       </div>
     </section>
-  </div>
-</main>
 
-<!-- ===== PROJET 03 ===== -->
+    <!-- ===== PROJET 03 ===== -->
     <section class="project showing-avant" id="projet-01" data-project="01">
       <div class="project-card">
         <div class="project-visual" data-toggle-avant tabindex="0" role="button" aria-pressed="true" aria-label="Afficher la photo après du meuble Buffet vintage">
@@ -632,7 +647,7 @@
           Nom de fichier conseillé : projet-01-apres.webp
         -->
         <div class="photo-slot state-apres hidden-state">
-          <img loading="lazy" decoding="async" src="https://i.imgur.com/NW2SiKX.png" alt="Buffet vintage après transformation">
+          <img loading="lazy" decoding="async" src="https://i.imgur.com/06mbyCK.jpeg" alt="Buffet vintage après transformation">
           <div class="placeholder">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
             <p class="pt">Photo à ajouter</p>
@@ -681,6 +696,8 @@
         </div>
       </div>
     </section>
+  </div>
+</main>
 
 <!-- ============================================================ -->
 <!-- À PROPOS — très court, pas de paragraphe long -->
@@ -825,7 +842,9 @@
     if (!project.classList.contains('revealed')) {
       project.classList.add('revealed');
       project.classList.add('expanded');
-      // Fait défiler doucement la page pour que le texte qui vient d'apparaître soit visible à l'écran
+      // Sur mobile uniquement (texte sous la photo) : fait défiler doucement la page pour que le texte
+      // qui vient d'apparaître soit visible. Sur PC le texte est à côté de la photo : la page ne bouge pas.
+      if (window.matchMedia('(min-width:1024px)').matches) return;
       setTimeout(() => {
         const details = project.querySelector('.project-details');
         if (details) details.scrollIntoView({ behavior: 'smooth', block: 'end' });
