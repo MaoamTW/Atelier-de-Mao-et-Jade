@@ -246,16 +246,24 @@
   /* Pastille sur la photo : indique qu'on peut cliquer dessus pour voir l'avant.
      Elle disparaît en fondu dès le premier clic (plus besoin de l'indice ensuite). */
   .state-badge{
-    position:absolute; z-index:2; top:16px; left:16px;
-    font-family:var(--mono); font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase;
-    color:var(--creme); background:rgba(28,28,28,0.55); backdrop-filter:blur(4px);
-    padding:8px 13px; border-radius:20px; display:inline-flex; align-items:center; gap:7px;
+    position:absolute; z-index:2; left:50%; top:18px; transform:translateX(-50%);
+    width:max-content; max-width:calc(100% - 32px);
+    font-family:var(--mono); font-size:0.74rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--charbon); background:var(--creme); box-shadow:0 6px 22px rgba(0,0,0,0.28);
+    padding:11px 18px; border-radius:30px; display:inline-flex; align-items:center; gap:10px;
     transition:background 0.25s ease, opacity 0.4s ease;
-    opacity:1;
+    opacity:1; animation:hintPulse 2.4s ease-in-out infinite;
   }
-  .project.revealed .state-badge{ opacity:0; pointer-events:none; }
-  .state-badge .icon{ display:inline-block; transition:transform 0.35s ease; font-size:0.85rem; }
-  .project.showing-avant .state-badge .icon{ transform:rotate(180deg); }
+  /* Indice bien visible : pastille claire centrée en bas de la photo, avec une petite main
+     qui « tapote » et un léger halo qui pulse, pour montrer qu'on peut cliquer pour voir l'après.
+     Elle disparaît en fondu dès le premier clic (plus besoin de l'indice ensuite). */
+  .project.revealed .state-badge{ opacity:0; pointer-events:none; animation:none; }
+  .state-badge .icon{ display:inline-flex; width:18px; height:18px; flex-shrink:0; animation:hintTap 1.2s ease-in-out infinite; }
+  .state-badge .icon svg{ width:100%; height:100%; }
+  /* Petit écran : texte raccourci pour tenir sur une seule ligne. */
+  @media (max-width:479px){ .state-badge .hint-long{ display:none; } }
+  @keyframes hintTap{ 0%,100%{ transform:translateY(0) scale(1); } 50%{ transform:translateY(-2px) scale(0.88); } }
+  @keyframes hintPulse{ 0%,100%{ box-shadow:0 6px 22px rgba(0,0,0,0.28), 0 0 0 0 rgba(244,240,232,0.55); } 60%{ box-shadow:0 6px 22px rgba(0,0,0,0.28), 0 0 0 10px rgba(244,240,232,0); } }
 
   .project-info{
     position:relative; padding:22px 20px 28px;
@@ -330,7 +338,7 @@
   @media (hover:hover) and (pointer:fine){
     .project-visual:hover .photo-slot:not(.hidden-state){ transform:scale(1.04); }
     .photo-slot{ transition:transform 0.7s cubic-bezier(.2,.6,.2,1); }
-    .project-visual:hover .state-badge{ background:rgba(28,28,28,0.72); }
+    .project-visual:hover .state-badge{ background:#fff; }
     .project-actions .cta-link:hover .arrow{ transform:translateX(6px); }
   }
 
@@ -548,7 +556,7 @@
             <p class="pn">projet-01-avant.webp</p>
           </div>
         </div>          </div>
-          <span class="state-badge"><span class="icon">⇄</span> <span class="state-label">AVANT · CLIQUEZ POUR L'APRÈS</span></span>
+          <span class="state-badge"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.6 1.6 0 0 1 2.4-2.1L9 16V11"/></svg></span> <span class="state-label">Cliquez<span class="hint-long"> sur la photo</span> pour voir l'après</span></span>
         </div>
         <div class="project-info">
           <span class="project-ghost">01</span>
@@ -608,7 +616,7 @@
             <p class="pn">projet-02-avant.webp</p>
           </div>
         </div>          </div>
-          <span class="state-badge"><span class="icon">⇄</span> <span class="state-label">AVANT · CLIQUEZ POUR L'APRÈS</span></span>
+          <span class="state-badge"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.6 1.6 0 0 1 2.4-2.1L9 16V11"/></svg></span> <span class="state-label">Cliquez<span class="hint-long"> sur la photo</span> pour voir l'après</span></span>
         </div>
         <div class="project-info">
           <span class="project-ghost">02</span>
@@ -636,9 +644,9 @@
     </section>
 
     <!-- ===== PROJET 03 ===== -->
-    <section class="project showing-avant" id="projet-01" data-project="01">
+    <section class="project showing-avant" id="projet-03" data-project="03">
       <div class="project-card">
-        <div class="project-visual" data-toggle-avant tabindex="0" role="button" aria-pressed="true" aria-label="Afficher la photo après du meuble Buffet vintage">
+        <div class="project-visual" data-toggle-avant tabindex="0" role="button" aria-pressed="true" aria-label="Afficher la photo après du meuble Buffet blanc">
           <div class="project-media">
         <!--
           PHOTO — Projet 01, état APRÈS
@@ -647,7 +655,7 @@
           Nom de fichier conseillé : projet-01-apres.webp
         -->
         <div class="photo-slot state-apres hidden-state">
-          <img loading="lazy" decoding="async" src="https://i.imgur.com/06mbyCK.jpeg" alt="Buffet vintage après transformation">
+          <img loading="lazy" decoding="async" src="https://i.imgur.com/06mbyCK.jpeg" alt="Buffet blanc après transformation">
           <div class="placeholder">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
             <p class="pt">Photo à ajouter</p>
@@ -662,7 +670,7 @@
           Nom de fichier conseillé : projet-01-avant.webp
         -->
         <div class="photo-slot state-avant">
-          <img loading="lazy" decoding="async" src="https://i.imgur.com/SHmSc6x.jpeg" alt="Buffet vintage avant transformation">
+          <img loading="lazy" decoding="async" src="https://i.imgur.com/SHmSc6x.jpeg" alt="Buffet blanc avant transformation">
           <div class="placeholder">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
             <p class="pt">Photo à ajouter</p>
@@ -670,13 +678,13 @@
             <p class="pn">projet-01-avant.webp</p>
           </div>
         </div>          </div>
-          <span class="state-badge"><span class="icon">⇄</span> <span class="state-label">AVANT · CLIQUEZ POUR L'APRÈS</span></span>
+          <span class="state-badge"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.6 1.6 0 0 1 2.4-2.1L9 16V11"/></svg></span> <span class="state-label">Cliquez<span class="hint-long"> sur la photo</span> pour voir l'après</span></span>
         </div>
         <div class="project-info">
-          <span class="project-ghost">?</span>
-          <span class="project-num">PROJET ?</span>
-          <h3>MEUBLE EN ?</h3>
-          <p class="project-meta">?H de travail</p>
+          <span class="project-ghost">03</span>
+          <span class="project-num">PROJET 03</span>
+          <h3>BUFFET BLANC</h3>
+          <p class="project-meta">2 mois de travail</p>
           <div class="project-actions">
             <button class="cta-link" data-toggle-avant>
               <span class="cta-text">VOIR L'APRÈS</span> <span class="arrow">→</span>
@@ -686,11 +694,11 @@
             <div class="project-details-inner">
               <span class="dl">Le mot de l'atelier</span>
               <!-- ==================================================================
-               ✏️ MODIFIER ICI : texte du PROJET 01 (Buffet vintage)
+               ✏️ MODIFIER ICI : texte du PROJET 03 (Buffet blanc)
                Remplacez le texte temporaire ci-dessous par la véritable histoire
                de cette restauration (matériaux, techniques, anecdote...).
                ================================================================== -->
-              <p>Meuble bientôt fini</p>
+              <p>Ce buffet avait besoin de retrouver de la lumière. Nous avons choisi de mettre en valeur son plateau en bois naturel tout en repeignant son corps en blanc, avec de petits boutons noirs pour souligner ses portes. <br><strong><u>Le résultat :</u></strong> un buffet lumineux et chaleureux, qui marie la douceur du blanc au charme du bois.</p>
             </div>
           </div>
         </div>
@@ -793,6 +801,23 @@
   window.addEventListener('scroll', onScroll);
   onScroll();
 
+  // PC uniquement : le menu du haut suit le défilement. Quand on descend, il glisse
+  // progressivement vers le haut jusqu'à se cacher ; quand on remonte, il redescend
+  // progressivement. Tout en haut de la page, il est toujours visible. Sur mobile : rien ne change.
+  const isPC = window.matchMedia('(min-width:1024px)');
+  let lastY = window.scrollY, headerShift = 0;
+  function onScrollHide(){
+    const y = Math.max(0, window.scrollY);
+    if (!isPC.matches){ headerShift = 0; header.style.transform = ''; lastY = y; return; }
+    const h = header.offsetHeight + 4;  // +4 pour cacher aussi la petite ombre
+    headerShift = Math.min(h, Math.max(0, headerShift + (y - lastY)));
+    if (y <= 0) headerShift = 0;
+    header.style.transform = headerShift ? `translateY(${-headerShift}px)` : '';
+    lastY = y;
+  }
+  window.addEventListener('scroll', onScrollHide, { passive:true });
+  isPC.addEventListener('change', onScrollHide);
+
   // Menu mobile
   const burger = document.getElementById('burger');
   const mobileMenu = document.getElementById('mobile-menu');
@@ -834,7 +859,7 @@
     avant.classList.toggle('hidden-state', !showingApres);
     project.classList.toggle('showing-avant', showingApres);
     if (ctaLabel) ctaLabel.textContent = showingApres ? 'VOIR L\u2019APRÈS' : 'VOIR L\u2019AVANT';
-    if (badgeLabel) badgeLabel.textContent = showingApres ? 'AVANT · CLIQUEZ POUR L\u2019APRÈS' : 'APRÈS · CLIQUEZ POUR L\u2019AVANT';
+    if (badgeLabel) badgeLabel.innerHTML = 'Cliquez<span class="hint-long"> sur la photo</span> pour voir l\u2019' + (showingApres ? 'après' : 'avant');
     if (visual) visual.setAttribute('aria-pressed', showingApres ? 'true' : 'false');
 
     // Dès le premier clic sur le comparateur : la pastille d'indice disparaît en fondu
